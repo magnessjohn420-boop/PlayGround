@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b16" />
+  <title>SUPER//SURVIVOR — Last Light</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="game-shell" class="game-shell">
+    <canvas id="game" aria-label="Super Survivor arena"></canvas>
+    <div class="vignette"></div>
+    <header class="hud" id="hud">
+      <div class="brand"><span class="brand-mark">S<span>✦</span></span><span class="brand-name">SUPER<span>//</span>SURVIVOR</span></div>
+      <div class="run-stats">
+        <div class="stat"><span class="stat-label">RUN TIME</span><strong id="timer">00:00</strong></div>
+        <div class="stat"><span class="stat-label">THREAT</span><strong id="wave">01 <i>·</i> LOW</strong></div>
+        <div class="stat"><span class="stat-label">TAKEDOWNS</span><strong id="kills">000</strong></div>
+      </div>
+      <button class="icon-btn pause-btn" id="pause-btn" aria-label="Pause game">Ⅱ</button>
+    </header>
+    <section class="hero-hud" id="hero-hud">
+      <div class="hero-portrait"><span>✦</span></div>
+      <div class="hero-info"><div class="hero-line"><b>THE SENTINEL</b><span id="level-label">LVL 01</span></div><div class="health-track"><div class="health-fill" id="health-fill"></div></div><div class="health-caption"><span>VITALITY</span><span id="health-label">100 / 100</span></div></div>
+    </section>
+    <div class="xp-wrap" id="xp-wrap"><div class="xp-top"><span>EXPERIENCE</span><span id="xp-label">0 / 20</span></div><div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div></div>
+    <div class="power-strip" id="power-strip"></div>
+    <div class="objective" id="objective"><span class="objective-dot"></span><span id="objective-text">SURVIVE THE ONSLAUGHT</span><span class="objective-key">WASD <i>·</i> MOVE</span></div>
+    <div class="screen" id="title-screen">
+      <div class="title-card">
+        <div class="eyebrow"><span class="eyebrow-line"></span>NEON CITY // 2049</div>
+        <h1>LAST<br><span>LIGHT</span></h1>
+        <p class="title-copy">The city is falling. Become the legend<br>they'll tell stories about.</p>
+        <div class="title-powers"><span class="power-glyph gold">✦</span><span class="power-glyph cyan">ϟ</span><span class="power-glyph red">◉</span><span class="power-glyph violet">❋</span><span class="power-glyph green">⌁</span><span class="power-count">+15</span></div>
+        <button class="primary-btn" id="start-btn"><span>ENTER THE ARENA</span><b>↗</b></button>
+        <div class="controls-note"><span>W A S D</span> MOVE <i>·</i> <span>SPACE</span> DASH <i>·</i> <span>ESC</span> PAUSE</div>
+      </div>
+      <div class="title-aside"><div class="aside-mark">S</div><span>AN ORIGINAL<br>HERO ROGUELITE</span><span class="aside-index">ISSUE NO. 01</span></div>
+    </div>
+    <div class="screen hidden" id="level-screen">
+      <div class="upgrade-modal"><div class="modal-top"><span class="eyebrow"><span class="eyebrow-line"></span>POWER SURGE</span><span class="modal-level" id="upgrade-level">LEVEL 02</span></div><h2>CHOOSE YOUR<br><em>EVOLUTION.</em></h2><p class="modal-desc">A new power changes everything. Choose wisely, hero.</p><div class="upgrade-cards" id="upgrade-cards"></div><div class="modal-foot"><span>ONE POWER. INFINITE POSSIBILITIES.</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> SELECT</span></div></div>
+    </div>
+    <div class="screen hidden" id="pause-screen"><div class="small-modal"><div class="eyebrow"><span class="eyebrow-line"></span>TAKE A BREATH</div><h2>PAUSED<span>.</span></h2><p>The city can wait a moment.</p><button class="primary-btn" id="resume-btn"><span>BACK TO THE FIGHT</span><b>↗</b></button><div class="controls-note"><span>ESC</span> RESUME</div></div></div>
+    <div class="screen hidden" id="gameover-screen"><div class="small-modal result-modal"><div class="eyebrow"><span class="eyebrow-line"></span>THE CITY REMEMBERS</div><h2 id="result-title">FALLEN<span>.</span></h2><p id="result-copy">You held the line.</p><div class="result-stats"><div><span>SURVIVED</span><b id="final-time">00:00</b></div><div><span>TAKEDOWNS</span><b id="final-kills">0</b></div><div><span>LEVEL</span><b id="final-level">1</b></div></div><button class="primary-btn" id="restart-btn"><span>FIGHT AGAIN</span><b>↗</b></button></div></div>
+    <div class="toast" id="toast"></div>
+    <div class="mobile-controls" id="mobile-controls"><div class="joystick" id="joystick"><div class="joy-knob" id="joy-knob"></div></div><button id="dash-btn" class="dash-control">DASH</button></div>
+    <div class="corner-tag">✦ <span>NO ONE FIGHTS ALONE</span></div>
+  </main>
+  <script src="./game.js"></script>
+</body>
+</html>
